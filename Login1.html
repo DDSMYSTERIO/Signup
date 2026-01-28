@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Civic Complaints Portal - Login</title>
+
+<style>
+/* ---------- BODY ---------- */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-image: url(Forest.jpeg);
+    background-size: cover;
+}
+
+/* ---------- TICKER ---------- */
+.ticker-wrap {
+    width: 100%;
+    background: rgba(15, 81, 50, 0.76);
+    overflow: hidden;
+    position: fixed;
+    left: 0;
+    z-index: 1000;
+    padding: 14px 0;
+}
+.ticker-top { top: 0; }
+.ticker-bottom { bottom: 0; }
+
+.ticker {
+    display: inline-block;
+    white-space: nowrap;
+    padding-left: 100%;
+    animation: scroll 30s linear infinite;
+}
+.fact {
+    display: inline-block;
+    margin-right: 90px;
+    color: white;
+    font-weight: 600;
+}
+@keyframes scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+}
+
+/* ---------- CONTAINER ---------- */
+#container {
+    width: 460px;
+    margin: 220px auto;
+    background: #00ff55(15, 81, 50, 0.55);
+    padding: 45px;
+    border-radius: 22px;
+    box-shadow: 0 0 15px #00ff55;
+    backdrop-filter: blur(9px);
+    color: white;
+    position: relative;
+    height: 520px; 
+    overflow: hidden;
+}
+
+/* ---------- HEADER ---------- */
+#icon {
+    text-align: center;
+    font-size: 55px;
+
+}
+h3 {
+    text-align: center;
+    color: #00ff55;
+    font-size: 20px;
+}
+h4 {
+    text-align: center;
+    font-size: 18px;
+}
+#tagline {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 18px;
+    color: white;
+}
+.hint {
+    font-size: 18px;
+    color: white;
+    margin-bottom: 16px;
+}
+
+.remember {
+    font-size: 18px;
+    margin-bottom: 22px;
+    font-weight: 200;
+}
+
+
+
+/* ---------- FORMS WRAPPER ---------- */
+.forms {
+    position: relative;
+    height: 100%;
+}
+
+/* ---------- FORM ---------- */
+form {
+    position: absolute;
+    width: 100%;
+    top: 0;
+    left: 0;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+/* ---------- STATES ---------- */
+.form-login {
+    transform: translateX(0);
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.form-login.hidden {
+    transform: translateX(-40px);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.form-signup {
+    transform: translateX(40px);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.form-signup.visible {
+    transform: translateX(0);
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* ---------- FORM FIELDS ---------- */
+.field {
+    position: relative;
+    margin-bottom: 22px;
+}
+.field input {
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    border: 2px solid #198754;
+    font-size: 16px;
+}
+.field label {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: white;
+    padding: 0 6px;
+    color: #555;
+    pointer-events: none;
+    transition: 0.3s;
+}
+.field input:focus + label,
+.field input:not(:placeholder-shown) + label {
+    top: -8px;
+    font-size: 18px;
+    color: #198754;
+}
+
+/* ---------- BUTTON ---------- */
+button {
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    border: none;
+    background: #198754;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+}
+button:hover {
+    background: #0f5132;
+}
+
+/* ---------- TOGGLE ---------- */
+.toggle {
+    text-align: center;
+    margin-top: 18px;
+}
+.toggle a {
+    color: #00ff55;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* ---------- MOBILE ---------- */
+@media (max-width: 480px) {
+    #container {
+        width: 90%;
+        height: 540px;
+        margin-top: 240px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- TOP TICKER -->
+<div class="ticker-wrap ticker-top">
+    <div class="ticker">
+        <span class="fact">♻️ Segregating waste reduces landfill waste by 60%</span>
+        <span class="fact">🌍 Globally, municipal solid waste generation is projected to rise from ~2.3 billion tonnes in 2023 to 3.8 billion tonnes by 2050 — act now to reduce your share!</span>
+        <span class="fact">🌿 Composting organic waste turns kitchen scraps into nutrient-rich fertilizer — reducing landfill methane emissions and enriching soil naturally.</span>
+        <span class="fact">🗑️ Segregating waste at source can reduce landfill burden by up to 60% in many municipal systems.</span>
+        <span class="fact">🌱 Responsible citizens composting at home help turn waste into resource — join the movement for cleaner cities!</span>
+    </div>
+</div>
+
+<!-- CONTAINER -->
+<div id="container">
+    <div id="icon">🗑️</div>
+    <h3>Civic Complaints Portal</h3>
+    <div id="tagline">Clean City • Responsible Citizens</div>
+
+    <div class="forms">
+        <!-- LOGIN -->
+        <form id="loginForm" class="form-login" action="Login-php.php" method="post">
+            <h4>User Login</h4>
+
+            <div class="field">
+                <input type="email"  name="email" placeholder=" ">
+                <label>Email Address</label>
+            </div>
+
+            <div class="field">
+                <input type="password" name="password" placeholder=" ">
+                <label>Password</label>
+            </div>
+            <div class="hint">Password must be at least 8 characters</div>
+
+        <div class="remember">
+            <input type="checkbox"> Remember me
+        </div>
+
+            <button type="submit">Login</button>
+
+
+            <div class="toggle">
+                New user? <a onclick="showSignup()">Create an account</a>
+            </div>
+        </form>
+
+        <!-- SIGN UP -->
+        <form id="signupForm" class="form-signup" action="Sign-up.php" method="post">
+            <h4>Create Account</h4>
+
+            <div class="field">
+                <input type="text" name="text" required placeholder=" ">
+                <label>Full Name</label>
+            </div>
+
+            <div class="field">
+                <input type="email" name="email" required placeholder=" ">
+                <label>Email Address</label>
+            </div>
+
+            <div class="field">
+                <input type="password" name= "password" placeholder=" ">
+                <label>Password</label>
+            </div>
+
+            <button type="submit">Sign Up</button>
+
+            <div class="toggle">
+                Already have an account? <a onclick="showLogin()">Login</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- BOTTOM TICKER -->
+<div class="ticker-wrap ticker-bottom">
+    <div class="ticker">
+        <span class="fact">💧 Fixing household leaks can save thousands of litres of water annually — a single dripping tap wastes hundreds of litres over time!</span>
+        <span class="fact">🚰 The average household leak wastes ~9,400 gallons (~35,000+ litres) per year — check and fix yours today!</span>
+        <span class="fact">🚿 A low-flow showerhead saves up to 2,700 gallons (~10,000+ litres) per family yearly — equivalent to dozens of laundry loads.</span>
+        <span class="fact">💦 Running taps while brushing teeth wastes ~4-8 gallons per session — turn it off to save hundreds of litres monthly.</span>
+        <span class="fact">🌊 Globally, household leaks waste nearly 1 trillion gallons annually — small fixes make a big difference for sustainable cities.</span>
+    </div>
+</div>
+
+<script>
+function showSignup() {
+    document.getElementById("loginForm").classList.add("hidden");
+    document.getElementById("signupForm").classList.add("visible");
+}
+
+function showLogin() {
+    document.getElementById("loginForm").classList.remove("hidden");
+    document.getElementById("signupForm").classList.remove("visible");
+}
+</script>
+
+</body>
+</html>
